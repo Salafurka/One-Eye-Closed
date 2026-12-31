@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.yolo_config/
+install_cache/
+*.log
+*.partial
+.env
+.env.*
+!.env.example
+projects/face-studio/source/models/
+projects/face-studio/source/settings.json
+projects/face-studio/source/config.json
+projects/face-studio/source/runtime/

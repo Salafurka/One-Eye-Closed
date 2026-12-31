@@ -1,0 +1,11 @@
+# Core (Windows x64 Python 3.11). MediaPipe pinned separately for DLL fallback.
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+protobuf==4.25.3
+jax==0.4.35
+jaxlib==0.4.35
+scipy==1.13.1
+Pillow==11.1.0
+pywin32==310; platform_system == "Windows"
+sounddevice==0.5.2
+imageio-ffmpeg==0.6.0

@@ -1,0 +1,16 @@
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/INPUT/*
+!**/INPUT/.gitkeep
+!**/INPUT/*.txt
+**/OUTPUT/*
+!**/OUTPUT/.gitkeep
+**/BATCH_REPORTS/
+**/*_SPLAT2MESH_HQ*/
+**/*_CLEAN_SHARP/
+**/SMART_REAL_REDUCTION_V6/
+**/*.log
+**/gltfpack.exe
+**/.env
+**/.env.*

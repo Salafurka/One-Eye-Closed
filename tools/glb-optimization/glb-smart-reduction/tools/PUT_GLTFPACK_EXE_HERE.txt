@@ -1,0 +1,1 @@
+Installed by INSTALL_ONCE.bat from official meshoptimizer release.

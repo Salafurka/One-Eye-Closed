@@ -1,0 +1,6 @@
+numpy<3
+scipy
+open3d>=0.20.0
+trimesh
+pillow
+xatlas>=0.0.11

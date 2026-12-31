@@ -1,0 +1,5 @@
+Splat2Mesh HQ8K Flexible Detail v3.0
+Built from Splat2Mesh HQ8K v2 reconstruction + color bake core
+Features: variable 0/20/40/60/80 reduction, profiles standard/detail/ultra,
+recursive multi-PLY batch, safe independent output folders,
+legacy HQ8K v2 mode + rebake modes.

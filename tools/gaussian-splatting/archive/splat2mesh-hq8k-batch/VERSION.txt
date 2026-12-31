@@ -1,0 +1,3 @@
+splat2mesh_hq8k_batch_multiple_ply
+Version: 1.0 (packaging of HQ8K v2 engine)
+Date: 2026-11-17

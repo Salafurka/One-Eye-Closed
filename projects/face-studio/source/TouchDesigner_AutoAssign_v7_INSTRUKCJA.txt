@@ -1,0 +1,19 @@
+FaceTrack Studio v7 — by Salafurka / AUTO ASSIGN DO TOUCHDESIGNERA
+
+1. W FaceTrack wlacz TTS MASTER i AUTO ASSIGN; wlacz Video START.
+2. Dla glosow 1–5 wybierz oddzielna barwe, predkosc, pitch i SEND TO TD.
+3. Po prawej zaznacz OSC: auto_voice_count, voice1_assigned, voice1_person_id,
+   voice1_face_id, voice1_face_visible, voice1_smile oraz odpowiednie voice2...voice5.
+4. TouchDesigner: OSC In CHOP, port 9000; osobne Select CHOP dla glosow.
+5. OSC In DAT port 9001: /voice1_speech_text ... /voice5_speech_text.
+6. Oddzielne Audio File In CHOP: audio_voice1 ... audio_voice5.
+7. CHOP Execute DAT na kanalach voice1_speech_seq ... voice5_speech_seq.
+   Wklej TouchDesigner_5_Voices_Callback.py i ustaw FACE_TRACK_IP.
+8. TCP 8765: pobranie WAV z hosta FaceTrack, np /voice1/12.wav.
+9. voiceN_assigned to rezerwacja (moze zostac 1 przez 2 sekundy zasloniecia).
+   voiceN_present to aktualna detekcja osoby, voiceN_face_visible to widoczna twarz.
+10. Jesli mowa ma byc odtwarzana tylko na drugim PC, wylacz dla wszystkich
+    pieciu opcji 'Odtwarzaj glos lokalnie', zostaw wysylanie do TD.
+
+TTS i OSC dzialaja w sieci lokalnej, bez hasla; nie wystawiaj TCP 8765 w internecie.
+To nie jest system rozpoznawania tozsamosci ani wiarygodny odczyt emocji.

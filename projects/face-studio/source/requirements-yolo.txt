@@ -1,0 +1,6 @@
+# Separate environment; never install in .venv.
+numpy==1.26.4
+opencv-python==4.11.0.86
+Pillow==11.1.0
+scipy==1.13.1
+ultralytics==8.3.150

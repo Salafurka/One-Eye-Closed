@@ -1,0 +1,12 @@
+WRZUC TUTAJ PARY PLIKOW Z MARBLE:
+
+Land_1.zip
+Land_1.ply
+Land_2.zip
+Land_2.ply
+...
+Land_7.zip
+Land_7.ply
+
+Nazwy musza zawierac ten sam numer landu.
+Nastepnie uruchom START_MARBLE_BATCH.bat.

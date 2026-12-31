@@ -1,0 +1,92 @@
+SPLAT2MESH HQ 8K v2 — BLENDER 5.3 / WINDOWS
+==========================================
+
+CO JEST POPRAWIONE W STOSUNKU DO v1?
+- PRZEDTEM: niska liczba splatów była używana JEDNOCZEŚNIE do rekonstrukcji mesha i koloru.
+- TERAZ: geometria i kolory są liczone niezależnie.
+- Możesz użyć JUŻ GOTOWEGO GLB z v1, zachować jego kształt i wypalić nowe, gęstsze kolory.
+- 8K = rzeczywista mapa 8192x8192, NIE powiększona mapa 2048.
+- Wyższe próbkowanie kolorów: 1,6–2,4 mln oryginalnych splatów z pliku PLY.
+- Wariant 4x8K tworzy cztery atlasowe mapy po 8192x8192, przydatne dla całego miasta.
+- Dokładniejsze UV xatlas z marginesami i korekcją krawędzi.
+- Ciężkie zadanie działa poza Blenderem. Nie zmienia otwartego projektu .blend.
+
+UWAGA — CO ZNACZY „OSTROŚĆ”?
+- 8K nie odzyska szczegółów, których nie da się uzyskać z samych kolorów f_dc splata.
+- Splat może mieć przezroczystość, kolory zależne od kąta kamery (SH) i dużo niestabilnej geometrii.
+- Nowy bake ma lepsze próbkowanie, ale nie daje gwarancji wyglądu 1:1 ze splatem.
+- Na jednym atlasie 8K dla bardzo dużego świata nadal zabraknie texeli przy oglądaniu z bliska.
+- 4x8K zmniejsza ten problem, kosztem większych plików, pamięci i liczby materiałów.
+
+JAK URUCHOMIĆ — NAJPROŚCIEJ
+1. Rozpakuj ten ZIP.
+2. Jeśli masz już poprzedni konwerter v1 z działającym folderem .venv,
+   możesz skopiować pliki v2 do TAMTEGO folderu. NIE usuwaj nic z v1.
+   W przeciwnym razie uruchom INSTALL_ONCE.bat w nowym folderze.
+3. Znajdź swój ORYGINALNY Gaussian Splat .ply (ten sam, z którego robiłeś v1).
+4. Upewnij się, że obok PLY jest plik z poprzedniej konwersji:
+   [nazwa_PLY]_LOWPOLY\[nazwa_PLY]_LOWPOLY_TEXTURED.glb
+5. Przeciągnij ORYGINALNY PLY na RUN_REBAKE_8K_EXISTING_GLB.bat.
+   Nie przeciągaj GLB na BAT — potrzebujemy oryginalnych kolorów z PLY.
+6. Nowy wynik powstanie w nowym folderze obok PLY:
+   [nazwa_PLY]_SPLAT2MESH_HQ\
+   Znajdziesz tam m.in.:
+   [nazwa_PLY]_LOWPOLY_HQ_REBAKED_8192Texture.glb
+   [nazwa_PLY]_8K_BaseColor.png
+   REPORT_HQ_REBAKE.json
+7. W Blenderze 5.3: File > Import > glTF 2.0, wybierz NOWY GLB.
+   Możesz użyć dołączonego Blender53_Import_GLB_and_Emission.py,
+   żeby zobaczyć kolor bez wpływu oświetlenia.
+
+PROFILE
+-------
+RUN_REBAKE_4K_TEST.bat
+  Używa starego mesha, kolor z 500k splatów, 4096x4096.
+  To szybki test poprawności lokalizacji/koloru przed 8K.
+
+RUN_REBAKE_8K_EXISTING_GLB.bat  [ZALECANY]
+  Używa DOKŁADNIE TEJ SAMEJ powierzchni mesha z poprzedniego GLB.
+  Wypala nową 8192x8192 teksturę z 1,6 mln splatów.
+  Zmienia mapowanie UV i dodaje wierzchołki przy szwach UV;
+  nie zmienia jednak pozycji ani kształtu trójkątów powierzchni.
+
+RUN_REBAKE_4x8K_EXISTING_GLB.bat  [ULTRA — OSTROŻNIE]
+  Jak wyżej, ale dzieli mesh na do 4 sekcji i wypala 8K dla każdej.
+  Źródło kolorów: 2,4 mln splatów.
+  Zużywa znacznie więcej RAM/dysku/VRAM. Nie jest dobrym rozwiązaniem na Quest 3.
+
+RUN_REBUILD_8K_NEW_MESH.bat
+  Rekonstruuje również NOWY mesh z PLY (Poisson 320k punktów, 220k trójkątów),
+  gdy poprzedni GLB ma złą geometrię. To NIE jest konieczne, gdy kształt jest OK.
+
+GDZIE JEST OUTPUT?
+------------------
+Obok oryginalnego pliku .ply w folderze:
+    [PLY]_SPLAT2MESH_HQ\
+Nie w katalogu Blendera i nie w folderze z BAT.
+
+JEŚLI POPRZEDNI GLB MA INNĄ NAZWĘ / MIEJSCE
+------------------------------------------
+Uruchom w terminalu z folderu konwertera (po zmianie ścieżek):
+
+  .venv\Scripts\python.exe splat_to_mesh_hq.py "D:\moj\Land_1.ply" --reuse-glb "D:\moj\gotowy.glb" --color-points 1600000 --texture 8192 --tiles 1
+
+JAK ZWERYFIKOWAĆ 8K?
+-------------------
+- PNG otwarty w edytorze obrazu powinien mieć 8192x8192 pikseli.
+- Jeśli GLB wygląda słabo, porównaj osobno 8K PNG i kształt mesha.
+- Upewnij się, że Blender nie ma aktywnego limitu tekstur viewportu.
+- Nie stosuj Decimate/Remesh na otrzymanym GLB bez kopii i kontroli UV.
+
+TECHNICZNIE / WAŻNE
+------------------
+- Odczyt tylko standardowych binary_little_endian 3DGS .ply.
+- Static Base Color z f_dc_0/1/2 lub RGB, bez pełnego renderingu zależnego od widoku.
+- Nie zmienia oryginału PLY, GLB v1 ani projektu .blend.
+- Gęsta tekstura jednej wielkiej sceny nie gwarantuje „żyletki” dla każdego obiektu.
+- Duży atlas 8K zajmuje 192 MiB bez kompresji (RGB8), cztery atlasy około 768 MiB
+  bez mipmap i narzutów GPU. Format końcowy GLB będzie znacznie większy niż w v1.
+- Nie jest to pełny system mesh baking 3DGS z widoków referencyjnych; taki system
+  potrzebuje dodatkowych renderów/kamer lub zaawansowanego transferu radiancji.
+
+Jeśli wynik jest błędny, wyślij REPORT_HQ_REBAKE.json i ostatnie linie konsoli BAT.

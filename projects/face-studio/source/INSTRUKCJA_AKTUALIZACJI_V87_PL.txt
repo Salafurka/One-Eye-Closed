@@ -1,0 +1,18 @@
+FaceTrack Studio v8.7 - by Salafurka
+
+AKTUALIZACJA Z v8.6:
+1. Zamknij aplikacje FaceTrack Studio calkowicie.
+2. Z archiwum PATCH skopiuj main.py i video_rtsp.py do obecnego folderu v8.6, nadpisujac pliki.
+3. Nie kopiuj settings.json - w ten sposob zachowasz stare glosy, OSC i konfiguracje.
+4. Uruchom START.bat. Modele i biblioteki sa te same.
+
+CAMERA: Face bounding boxes oraz Expression labels to DWA NIEZALEZNE przelaczniki. Mozesz schowac 'kiss_like' i zostawic same ramki lub odwrotnie. Obok sa kolory i grubosci ramek.
+VIDEO: Ustaw osobno szerokosc i wysokosc portretow (np 360 x 640 dla 9:16). Kliknij 'Configure overlays for /person1-/person50': osobno dla kazdego slotu mozna zaznaczyc YOLO, MediaPipe i podpisy. Kazdy strumien moze miec inne ustawienia.
+
+Zmiana rozdzielczosci wymaga STOP -> START (potem ewentualnie Reload w TD). Zmiana napisow i kolorow dziala na zywo.
+
+RTSP MAIN: rtsp://127.0.0.1:8555/facetrack
+RTSP PORTRETY: rtsp://127.0.0.1:8555/person1 ... /person50
+RTSP AUDIO: rtsp://127.0.0.1:8554/voice1 ... /voice5
+
+UWAGA: Mimo dostepnych 50 slotow, 50 aktywnych strumieni RTSP moze silnie obciazac komputer. Zacznij od 5 aktywnych, np. 256 x 448 i 10 FPS.
